@@ -1,0 +1,22 @@
+{
+    "projects": [
+        {
+            "name": "NickScan",
+            "description": "Herramienta para verificar disponibilidad de usernames en múltiples plataformas con enfoque en seguridad y eficiencia.",
+            "technologies": ["Python", "AsyncIO", "APIs"],
+            "githubUrl": "https://github.com/Javierbajamar/NickScan"
+        },
+        {
+            "name": "TheDungeon",
+            "description": "Juego de rol con sistema de mazmorras procedimentales y arquitectura orientada a sistemas.",
+            "technologies": ["Java", "CSS"],
+            "githubUrl": "https://github.com/dam-dad/TheDungeon"
+        },
+        {
+            "name": "TPV",
+            "description": "Sistema de gestión para tiendas pequeñas con facturación rápida y UX/UI optimizado.",
+            "technologies": ["Web Technologies"],
+            "githubUrl": "https://github.com/Javierbajamar/TPV"
+        }
+    ]
+}

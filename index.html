@@ -1,50 +1,203 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Javier Pérez Portfolio</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.1.4/dist/tailwind.min.css" rel="stylesheet">
+    <title>Javier Pérez - Desarrollador & Ciberseguridad</title>
+    <meta name="description" content="Portafolio de Javier Pérez, desarrollador especializado en seguridad informática. Proyectos destacados: NickScan, TheDungeon y TPV.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        primary: '#38bdf8',
+                        secondary: '#4ade80',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                    },
+                },
+            },
+        }
+    </script>
 </head>
-<body class="font-sans antialiased text-gray-900">
-<header class="bg-gray-800 text-white p-4">
-    <nav class="container mx-auto flex justify-between">
-        <div><a href="#home" class="font-bold">Javier Pérez</a></div>
-        <div>
-            <a href="#projects" class="mx-2">Projects</a>
-            <a href="#about" class="mx-2">About</a>
-            <a href="#contact" class="mx-2">Contact</a>
+<body class="font-sans antialiased bg-darker text-gray-100">
+
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-dark/80 border-b border-white/5">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <a href="#" class="font-bold text-xl tracking-tight hover:text-primary transition-colors">JP</a>
+        <div class="flex gap-6">
+            <a href="#home" class="text-sm font-medium hover:text-primary transition-colors">Inicio</a>
+            <a href="#projects" class="text-sm font-medium hover:text-primary transition-colors">Proyectos</a>
+            <a href="#contact" class="text-sm font-medium hover:text-primary transition-colors">Contacto</a>
         </div>
-    </nav>
-</header>
-<section id="home" class="container mx-auto my-8">
-    <h1 class="text-4xl font-bold">Welcome to My Portfolio</h1>
-    <p class="mt-2">I'm Javier Pérez, a DAM student passionate about software development.</p>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden px-4 py-20">
+    
+    <!-- Animated background gradient orbs -->
+    <div class="absolute inset-0 z-0">
+        <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] animate-pulse"></div>
+        <div class="absolute bottom-1/3 right-1/3 w-[600px] h-[600px] bg-secondary/5 rounded-full blur-[150px] animate-pulse" style="animation-delay: 1s;"></div>
+    </div>
+
+    <!-- Main content -->
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
+        
+        <!-- Typing effect badge -->
+        <span class="inline-block px-3 py-1 mb-6 text-xs font-mono bg-primary/10 border border-primary/20 rounded-full text-primary animate-pulse">
+            🛡️ Máster en Ciberseguridad & Dev
+        </span>
+
+        <!-- Name with gradient text -->
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-white via-gray-200 to-primary bg-clip-text text-transparent animate-pulse">
+            Hola, soy Javier Pérez
+        </h1>
+
+        <!-- Role description -->
+        <p class="text-xl md:text-2xl text-gray-400 mb-8 font-light leading-relaxed">
+            Desarrollador de software especializado en <span class="text-primary font-medium">seguridad informática</span>. 
+        </p>
+
+        <!-- Call to action buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+            <a href="#projects" 
+               class="group relative px-8 py-3 bg-primary/10 border border-primary/50 rounded-lg hover:bg-primary/20 transition-all duration-300 overflow-hidden">
+                <span class="relative z-10 font-medium group-hover:text-white transition-colors">Ver mis proyectos</span>
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+            </a>
+            
+            <a href="#contact" 
+               class="px-8 py-3 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition-all duration-300">
+                Contáctame
+            </a>
+        </div>
+
+        <!-- Social links -->
+        <div class="flex justify-center gap-6 pt-8">
+            <a href="https://github.com/Javierbajamar" 
+               target="_blank"
+               class="text-white/70 hover:text-primary transition-colors transform hover:scale-110">
+                GitHub 🐙
+            </a>
+
+            <a href="https://twitter.com/javierbajamar"
+               target="_blank"
+               class="text-white/70 hover:text-primary transition-colors transform hover:scale-110">
+                Twitter/X 🐦
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
+    </div>
+
 </section>
-<section id="projects" class="container mx-auto my-8">
-    <h2 class="text-3xl font-bold">Projects</h2>
-    <div id="github-projects" class="mt-4"><!-- Dynamic GitHub Projects --></div>
+
+<!-- Projects Section -->
+<section id="projects" class="py-20 px-4">
+    <h2 class="text-3xl font-bold text-center mb-12">Proyectos Destacados</h2>
+    
+    <!-- Project cards container -->
+    <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <!-- Projects will be loaded dynamically -->
+    </div>
+
 </section>
-<section id="about" class="container mx-auto my-8">
-    <h2 class="text-3xl font-bold">About Me</h2>
-    <p class="mt-2">Here's a bit about my journey and skills in software development.</p>
+
+<!-- Contact Section -->
+<section id="contact" class="py-20 px-4">
+    <h2 class="text-3xl font-bold text-center mb-12">Contacto</h2>
+    
+    <!-- Contact info cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <!-- Card 1: Email -->
+        <a href="mailto:javierperezescribano@gmail.com" 
+           class="group relative bg-white/5 border border-white/10 rounded-xl overflow-hidden transition-all duration-300 hover:bg-white/10">
+            <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-transparent via-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative z-10 p-6 text-center">
+                <h3 class="text-lg font-semibold mb-2">✉️ Email</h3>
+                <p class="text-gray-400 text-sm mb-4">javierperezescribano@gmail.com</p>
+                <span class="inline-block px-3 py-1 text-xs font-mono bg-primary/10 border border-primary/20 rounded-full text-primary animate-pulse">
+                    Click para enviar
+                </span>
+            </div>
+        </a>
+
+        <!-- Card 2: GitHub -->
+        <a href="https://github.com/Javierbajamar" 
+           target="_blank" 
+           class="group relative bg-white/5 border border-white/10 rounded-xl overflow-hidden transition-all duration-300 hover:bg-white/10">
+            <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-transparent via-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative z-10 p-6 text-center">
+                <h3 class="text-lg font-semibold mb-2">🐙 GitHub</h3>
+                <p class="text-gray-400 text-sm mb-4">Ver mis repositorios y proyectos</p>
+                <span class="inline-block px-3 py-1 text-xs font-mono bg-primary/10 border border-primary/20 rounded-full text-primary animate-pulse">
+                    Abrir en nueva pestaña
+                </span>
+            </div>
+        </a>
+
+        <!-- Card 3: Twitter/X -->
+        <a href="https://twitter.com/javierbajamar" 
+           target="_blank" 
+           class="group relative bg-white/5 border border-white/10 rounded-xl overflow-hidden transition-all duration-300 hover:bg-white/10">
+            <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-transparent via-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative z-10 p-6 text-center">
+                <h3 class="text-lg font-semibold mb-2">🐦 Twitter / X</h3>
+                <p class="text-gray-400 text-sm mb-4">Seguir mis actualizaciones</p>
+                <span class="inline-block px-3 py-1 text-xs font-mono bg-primary/10 border border-primary/20 rounded-full text-primary animate-pulse">
+                    Abrir en nueva pestaña
+                </span>
+            </div>
+        </a>
+
+        <!-- Card 4: LinkedIn -->
+        <a href="https://www.linkedin.com/in/javier-pérez-escribano-724b85220/" 
+           target="_blank"
+           class="group relative bg-white/5 border border-white/10 rounded-xl overflow-hidden transition-all duration-300 hover:bg-white/10">
+            <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-transparent via-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative z-10 p-6 text-center">
+                <h3 class="text-lg font-semibold mb-2">💼 LinkedIn</h3>
+                <p class="text-gray-400 text-sm mb-4">Conectar profesionalmente</p>
+                <span class="inline-block px-3 py-1 text-xs font-mono bg-primary/10 border border-primary/20 rounded-full text-primary animate-pulse">
+                    Abrir en nueva pestaña
+                </span>
+            </div>
+        </a>
+
+    </div>
+
 </section>
-<section id="contact" class="container mx-auto my-8">
-    <h2 class="text-3xl font-bold">Contact</h2>
-    <p class="mt-2">Feel free to reach out for collaborations or queries.
-    <ul>
-        <li><a href="https://github.com/Javierbajamar" class="text-blue-500 hover:underline" target="_blank">GitHub</a>
-        </li>
-        <li><a href="https://twitter.com/javierbajamar" class="text-blue-500 hover:underline"
-               target="_blank">Twitter</a></li>
-        <li>Email: <a href="mailto:javierperezescribano@gmail.com" class="text-blue-500 hover:underline">javierperezescribano@gmail.com</a>
-        </li>
-    </ul>
-    </p>
-</section>
-<footer class="bg-gray-800 text-white p-4 text-center">
-    <p>Javier Pérez Portfolio © 2024</p>
+
+<!-- Footer -->
+<footer class="py-8 px-4 text-center text-gray-500 text-sm border-t border-white/5 mt-12">
+    <p>&copy; 2026 Javier Pérez. Todos los derechos reservados.</p>
+    <p class="mt-2">Desarrollador & Ciberseguridad</p>
 </footer>
+
+<!-- JavaScript - cargado al final para asegurar que el DOM esté listo -->
 <script src="main.js"></script>
 </body>
 </html>

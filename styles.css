@@ -1,0 +1,168 @@
+/* ============================================
+   PORTFOLIO - ESTILOS CSS SEPARADOS
+   ============================================ */
+
+/* Variables de color (reemplazando Tailwind config) */
+:root {
+    --color-primary: #38bdf8;
+    --color-secondary: #4ade80;
+    --color-dark: #0f172a;
+    --color-darker: #020617;
+}
+
+/* Estilos base para las tarjetas de proyectos */
+.project-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.25rem; /* rounded-xl de Tailwind */
+    overflow: hidden;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    padding: 1.5rem;
+    cursor: pointer;
+
+.project-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Efecto de brillo lateral al hacer hover */
+.project-card:hover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.1), transparent);
+    transition: left 0.5s ease-out;
+}
+
+/* Efecto de brillo radial al hacer hover */
+.project-card:hover::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+}
+
+.project-card:hover::after {
+    opacity: 1;
+}
+
+/* Etiquetas de tecnologías */
+.tech-item {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+    transition: all 0.3s ease;
+}
+
+.tech-item:hover {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: rgba(56, 189, 248, 0.3);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* El enlace al repositorio también usa la misma clase para alineación perfecta */
+.repo-link {
+    font-weight: 600;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(74, 222, 128, 0.08) 100%);
+    border-color: rgba(56, 189, 248, 0.15);
+}
+
+.repo-link:hover {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(74, 222, 128, 0.15) 100%);
+}
+
+/* Enlace al repositorio (último elemento de cada tarjeta) */
+.repo-link {
+    font-weight: 600;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(74, 222, 128, 0.08) 100%);
+    border-color: rgba(56, 189, 248, 0.15);
+}
+
+.repo-link:hover {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(74, 222, 128, 0.15) 100%);
+}
+
+/* Grid responsive */
+.projects-grid {
+    display: grid;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ============================================
+   ESTILOS GENERALES DEL PORTFOLIO
+   ============================================ */
+
+body {
+    font-family: 'Inter', system-ui;
+    background-color: var(--color-darker);
+    color: #f8fafc;
+}
+
+/* Animación de orbes brillantes en el hero */
+.hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.2); }
+}
+
+/* ============================================
+   UTILIDADES
+   ============================================ */
+
+.text-gradient {
+    background: linear-gradient(to right, #ffffff, rgba(255, 255, 255, 0.4));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .project-card {
+        padding: 1rem;
+    }
+}
